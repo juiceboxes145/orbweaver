@@ -1,0 +1,252 @@
+{
+  "title": "Gossip on an orb web",
+  "about": "Thirteen nodes spread rumours along a web-shaped network. Cut threads and watch news find another way.",
+  "horizon_ms": 15000,
+  "link_defaults": {
+    "latency_ms": 25,
+    "jitter_ms": 8
+  },
+  "nodes": [
+    {
+      "id": "hub",
+      "x": 0.5,
+      "y": 0.5,
+      "program": "node.js"
+    },
+    {
+      "id": "in1",
+      "x": 0.5,
+      "y": 0.29,
+      "program": "node.js"
+    },
+    {
+      "id": "in2",
+      "x": 0.682,
+      "y": 0.395,
+      "program": "node.js"
+    },
+    {
+      "id": "in3",
+      "x": 0.682,
+      "y": 0.605,
+      "program": "node.js"
+    },
+    {
+      "id": "in4",
+      "x": 0.5,
+      "y": 0.71,
+      "program": "node.js"
+    },
+    {
+      "id": "in5",
+      "x": 0.318,
+      "y": 0.605,
+      "program": "node.js"
+    },
+    {
+      "id": "in6",
+      "x": 0.318,
+      "y": 0.395,
+      "program": "node.js"
+    },
+    {
+      "id": "out1",
+      "x": 0.5,
+      "y": 0.08,
+      "program": "node.js"
+    },
+    {
+      "id": "out2",
+      "x": 0.864,
+      "y": 0.29,
+      "program": "node.js"
+    },
+    {
+      "id": "out3",
+      "x": 0.864,
+      "y": 0.71,
+      "program": "node.js"
+    },
+    {
+      "id": "out4",
+      "x": 0.5,
+      "y": 0.92,
+      "program": "node.js"
+    },
+    {
+      "id": "out5",
+      "x": 0.136,
+      "y": 0.71,
+      "program": "node.js"
+    },
+    {
+      "id": "out6",
+      "x": 0.136,
+      "y": 0.29,
+      "program": "node.js"
+    }
+  ],
+  "links": [
+    {
+      "between": [
+        "hub",
+        "in1"
+      ]
+    },
+    {
+      "between": [
+        "in1",
+        "out1"
+      ]
+    },
+    {
+      "between": [
+        "in1",
+        "in2"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out1",
+        "out2"
+      ],
+      "latency_ms": 45
+    },
+    {
+      "between": [
+        "hub",
+        "in2"
+      ]
+    },
+    {
+      "between": [
+        "in2",
+        "out2"
+      ]
+    },
+    {
+      "between": [
+        "in2",
+        "in3"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out2",
+        "out3"
+      ],
+      "latency_ms": 45
+    },
+    {
+      "between": [
+        "hub",
+        "in3"
+      ]
+    },
+    {
+      "between": [
+        "in3",
+        "out3"
+      ]
+    },
+    {
+      "between": [
+        "in3",
+        "in4"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out3",
+        "out4"
+      ],
+      "latency_ms": 45
+    },
+    {
+      "between": [
+        "hub",
+        "in4"
+      ]
+    },
+    {
+      "between": [
+        "in4",
+        "out4"
+      ]
+    },
+    {
+      "between": [
+        "in4",
+        "in5"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out4",
+        "out5"
+      ],
+      "latency_ms": 45
+    },
+    {
+      "between": [
+        "hub",
+        "in5"
+      ]
+    },
+    {
+      "between": [
+        "in5",
+        "out5"
+      ]
+    },
+    {
+      "between": [
+        "in5",
+        "in6"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out5",
+        "out6"
+      ],
+      "latency_ms": 45
+    },
+    {
+      "between": [
+        "hub",
+        "in6"
+      ]
+    },
+    {
+      "between": [
+        "in6",
+        "out6"
+      ]
+    },
+    {
+      "between": [
+        "in6",
+        "in1"
+      ],
+      "latency_ms": 30
+    },
+    {
+      "between": [
+        "out6",
+        "out1"
+      ],
+      "latency_ms": 45
+    }
+  ],
+  "faults": [
+    "crash",
+    "cut",
+    "loss"
+  ]
+}

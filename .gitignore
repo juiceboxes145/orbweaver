@@ -1,0 +1,8 @@
+/target
+*.pcap
+
+# local only: machine-specific settings and UI backups
+/.cargo/
+/.claude/
+/ui.old/
+/ui.teal/

@@ -1,0 +1,82 @@
+{
+  "title": "Reliable transfer (has a bug)",
+  "about": "A sliding-window transfer across routers. Its sequence numbers wrap too soon, so an old packet can pass for a new one.",
+  "horizon_ms": 10000,
+  "link_defaults": {
+    "latency_ms": 15,
+    "jitter_ms": 5,
+    "loss": 0
+  },
+  "nodes": [
+    {
+      "id": "sender",
+      "x": 0.12,
+      "y": 0.5,
+      "program": "sender.js"
+    },
+    {
+      "id": "west",
+      "x": 0.38,
+      "y": 0.3,
+      "program": "router.js"
+    },
+    {
+      "id": "east",
+      "x": 0.64,
+      "y": 0.3,
+      "program": "router.js"
+    },
+    {
+      "id": "south",
+      "x": 0.51,
+      "y": 0.76,
+      "program": "router.js"
+    },
+    {
+      "id": "receiver",
+      "x": 0.88,
+      "y": 0.5,
+      "program": "receiver.js"
+    }
+  ],
+  "links": [
+    {
+      "between": [
+        "sender",
+        "west"
+      ]
+    },
+    {
+      "between": [
+        "west",
+        "east"
+      ],
+      "bandwidth_kbps": 256
+    },
+    {
+      "between": [
+        "east",
+        "receiver"
+      ]
+    },
+    {
+      "between": [
+        "sender",
+        "south"
+      ],
+      "latency_ms": 40
+    },
+    {
+      "between": [
+        "south",
+        "receiver"
+      ],
+      "latency_ms": 40
+    }
+  ],
+  "faults": [
+    "loss",
+    "cut"
+  ],
+  "check": "check.js"
+}

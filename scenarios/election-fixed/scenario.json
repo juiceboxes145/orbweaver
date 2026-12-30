@@ -1,0 +1,125 @@
+{
+  "title": "Leader election (fixed)",
+  "about": "The same program, but votes are saved to storage before they are sent.",
+  "nodes": [
+    {
+      "id": "ada",
+      "x": 0.5,
+      "y": 0.12,
+      "program": "../election/node.js",
+      "config": {
+        "persistVote": true
+      }
+    },
+    {
+      "id": "bo",
+      "x": 0.842,
+      "y": 0.383,
+      "program": "../election/node.js",
+      "config": {
+        "persistVote": true
+      }
+    },
+    {
+      "id": "cy",
+      "x": 0.712,
+      "y": 0.807,
+      "program": "../election/node.js",
+      "config": {
+        "persistVote": true
+      }
+    },
+    {
+      "id": "dee",
+      "x": 0.288,
+      "y": 0.807,
+      "program": "../election/node.js",
+      "config": {
+        "persistVote": true
+      }
+    },
+    {
+      "id": "eli",
+      "x": 0.158,
+      "y": 0.383,
+      "program": "../election/node.js",
+      "config": {
+        "persistVote": true
+      }
+    }
+  ],
+  "horizon_ms": 5000,
+  "link_defaults": {
+    "latency_ms": 15,
+    "jitter_ms": 70
+  },
+  "links": [
+    {
+      "between": [
+        "ada",
+        "bo"
+      ]
+    },
+    {
+      "between": [
+        "ada",
+        "cy"
+      ]
+    },
+    {
+      "between": [
+        "ada",
+        "dee"
+      ]
+    },
+    {
+      "between": [
+        "ada",
+        "eli"
+      ]
+    },
+    {
+      "between": [
+        "bo",
+        "cy"
+      ]
+    },
+    {
+      "between": [
+        "bo",
+        "dee"
+      ]
+    },
+    {
+      "between": [
+        "bo",
+        "eli"
+      ]
+    },
+    {
+      "between": [
+        "cy",
+        "dee"
+      ]
+    },
+    {
+      "between": [
+        "cy",
+        "eli"
+      ]
+    },
+    {
+      "between": [
+        "dee",
+        "eli"
+      ]
+    }
+  ],
+  "faults": [
+    "crash",
+    "cut",
+    "partition",
+    "loss"
+  ],
+  "check": "check.js"
+}
